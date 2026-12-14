@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes tugShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px) rotate(-0.7deg); }
+  50% { transform: translateX(6px) rotate(0.6deg); }
+  80% { transform: translateX(-3px) rotate(-0.3deg); }
+}
+
+@keyframes dustFloat {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.85; }
+  100% { transform: translateY(-24px) scale(1.55); opacity: 0; }
+}
+
+@keyframes shockwaveRing {
+  0% { transform: scale(0.45); opacity: 0.9; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes sparkBurstLeft {
+  0% { transform: translateX(0) scaleX(0.6); opacity: 1; }
+  100% { transform: translateX(-48px) scaleX(1.3); opacity: 0; }
+}
+
+@keyframes sparkBurstRight {
+  0% { transform: translateX(0) scaleX(0.6); opacity: 1; }
+  100% { transform: translateX(48px) scaleX(1.3); opacity: 0; }
+}
+
+@keyframes astraPulse {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.animate-tug-shake {
+  animation: tugShake 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-dust-float {
+  animation: dustFloat 0.65s ease-out forwards;
+}
+
+.animate-shockwave {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: shockwaveRing 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-spark-left {
+  animation: sparkBurstLeft 0.42s ease-out forwards;
+}
+
+.animate-spark-right {
+  animation: sparkBurstRight 0.42s ease-out forwards;
+}
+
+.animate-astra-bar {
+  animation: astraPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tug-shake,
+  .animate-dust-float,
+  .animate-shockwave,
+  .animate-spark-left,
+  .animate-spark-right,
+  .animate-astra-bar {
+    animation: none;
+  }
+}

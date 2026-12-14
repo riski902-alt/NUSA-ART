@@ -1,0 +1,6 @@
+{
+  "name": "NUSA-ART — Penjaga Warisan Seni Nusantara",
+  "description": "Game edukasi tarik tambang dua tim interaktif untuk pembelajaran Seni Budaya SMP/MTs (Seni Rupa, Musik, Tari, dan Teater Nusantara) lengkap dengan Astra AI Mentor dan efek suara gamelan.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
