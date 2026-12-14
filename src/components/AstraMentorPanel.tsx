@@ -136,6 +136,12 @@ export const AstraMentorPanel: React.FC<AstraMentorPanelProps> = ({
           },
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Mode Astra AI memerlukan server backend Node.js (tidak tersedia pada hosting statis GitHub Pages). Game Tarik Tambang, seluruh soal Nusantara, musik, dan efek suara tetap berjalan normal.'
+        );
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Gagal terhubung ke Astra AI Mentor.');
@@ -222,6 +228,12 @@ export const AstraMentorPanel: React.FC<AstraMentorPanelProps> = ({
           count: 4,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Pembuatan soal AI memerlukan server backend Node.js. Gunakan paket soal bawaan Nusantara dan 15 Soal Resmi PDF yang sudah tersedia.'
+        );
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'Gagal membuat soal bonus.');
